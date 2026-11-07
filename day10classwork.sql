@@ -1,0 +1,30 @@
+CREATE DATABASE ecommerce_analytics;
+USE ecommerce_analytics;
+CREATE TABLE ORDERS
+( ORDER_ID INT,CUSTOMER_NAME VARCHAR(50),
+CITY VARCHAR(30),ORDER_DATE DATE ,ORDER_AMOUNT DECIMAL(10,2) );
+INSERT INTO orders (order_id, customer_name, city, order_date, order_amount)
+VALUES
+(1, 'Rahul Kumar', 'delhi', '2024-01-15', 4500),
+(2, 'Anita Sharma', 'Mumbai', '2024-01-20', 5200),
+(3, 'neha singh', 'Delhi', '2024-02-05', 6100),
+(4, 'AMIT Verma', 'mumbai', '2024-02-18', 4800),
+(5, 'Pooja Mehta', 'Chennai', '2024-03-02', 7000),
+(6, 'karan patel', 'chennai', '2024-03-25', 5300);
+SELECT * FROM ORDERS;
+SET SQL_SAFE_UPDATES = 0;
+UPDATE orders
+SET customer_name = TRIM(customer_name);
+SELECT * FROM ORDERS;
+UPDATE ORDERS
+SET  CITY= upper(CITY);
+SELECT ORDER_DATE,
+YEAR(ORDER_DATE) AS ORDER_YEAR,
+MONTH(ORDER_DATE) AS ORDER_MONTH
+FROM ORDERS;
+SELECT ORDER_DATE,
+DATE_FORMAT(ORDER_DATE,'%d-%b-%Y')AS FORMATTED_DATE
+FROM ORDERS;
+SELECT CUSTOMER_NAME,LENGTH(CUSTOMER_NAME)AS NAME_LENGTH
+FROM ORDERS;
+SELECT * FROM ORDERS;
